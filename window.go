@@ -619,6 +619,16 @@ func EnableScreenSaver() {
 	sdl_EnableScreenSaver()
 }
 
+// CreateRenderer creates a renderer for the window using the best available rendering driver.
+func (w *Window) CreateRenderer() (*Renderer, error) {
+	return CreateRenderer(w, "")
+}
+
+// CreateRendererWithDriver creates a renderer for the window using the specified driver.
+func (w *Window) CreateRendererWithDriver(driverName string) (*Renderer, error) {
+	return CreateRenderer(w, driverName)
+}
+
 // DisableScreenSaver disables the screen saver.
 func DisableScreenSaver() {
 	sdl_DisableScreenSaver()
